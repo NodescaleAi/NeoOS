@@ -6,6 +6,8 @@ use std::collections::VecDeque;
 
 /// Maximum payload accepted by the runtime message queue (64 KiB).
 pub const MAX_MESSAGE_PAYLOAD_BYTES: usize = 64 * 1024;
+/// Maximum number of messages in one queue.
+pub const MAX_QUEUE_CAPACITY: usize = 1024;
 
 /// Stable message categories exchanged by runtime subsystems.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -29,6 +31,7 @@ pub struct RuntimeMessage {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MessageError {
     ZeroCapacity,
+    CapacityTooLarge,
     QueueFull,
     PayloadTooLarge,
     IdentifierExhausted,
@@ -47,6 +50,9 @@ impl RuntimeMessageQueue {
     pub fn new(capacity: usize) -> Result<Self, MessageError> {
         if capacity == 0 {
             return Err(MessageError::ZeroCapacity);
+        }
+        if capacity > MAX_QUEUE_CAPACITY {
+            return Err(MessageError::CapacityTooLarge);
         }
         Ok(Self {
             capacity,
@@ -96,6 +102,7 @@ impl RuntimeMessageQueue {
 mod tests {
     use super::{
         MessageError, MessageKind, RuntimeMessageQueue, MAX_MESSAGE_PAYLOAD_BYTES,
+        MAX_QUEUE_CAPACITY,
     };
 
     #[test]
@@ -138,6 +145,14 @@ mod tests {
         assert!(matches!(
             RuntimeMessageQueue::new(0),
             Err(MessageError::ZeroCapacity)
+        ));
+    }
+
+    #[test]
+    fn queue_rejects_excessive_capacity() {
+        assert!(matches!(
+            RuntimeMessageQueue::new(MAX_QUEUE_CAPACITY + 1),
+            Err(MessageError::CapacityTooLarge)
         ));
     }
 
