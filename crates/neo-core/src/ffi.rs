@@ -3,6 +3,10 @@
 //! The ABI deliberately uses scalar values only: no borrowed pointers, buffers,
 //! Java objects, or file descriptors cross this boundary.
 
+// Exported C symbol names require unsafe attributes, but this module contains
+// no unsafe blocks or pointer operations. Keep this exception local.
+#![allow(unsafe_code)]
+
 use std::sync::{Mutex, OnceLock};
 
 use crate::{NeoRuntime, RuntimeError, RuntimeState};
@@ -29,7 +33,7 @@ fn map_runtime_error(error: RuntimeError) -> i32 {
 }
 
 /// Initialize the process-wide runtime. Returns a stable NEO_ABI_* status code.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn neo_runtime_initialize() -> i32 {
     match runtime().lock() {
         Ok(mut runtime) => runtime.initialize().map_or_else(map_runtime_error, |_| NEO_ABI_OK),
@@ -38,7 +42,7 @@ pub extern "C" fn neo_runtime_initialize() -> i32 {
 }
 
 /// Start an initialized runtime. Returns a stable NEO_ABI_* status code.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn neo_runtime_start() -> i32 {
     match runtime().lock() {
         Ok(mut runtime) => runtime.start().map_or_else(map_runtime_error, |_| NEO_ABI_OK),
@@ -47,7 +51,7 @@ pub extern "C" fn neo_runtime_start() -> i32 {
 }
 
 /// Stop the runtime. Returns NEO_ABI_OK or NEO_ABI_INTERNAL_ERROR.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn neo_runtime_stop() -> i32 {
     match runtime().lock() {
         Ok(mut runtime) => {
@@ -60,7 +64,7 @@ pub extern "C" fn neo_runtime_stop() -> i32 {
 
 /// Return the stable runtime state: 0=Created, 1=Initializing, 2=Ready,
 /// 3=Running, 4=Stopped, 5=Failed. Returns -1 if the lock is poisoned.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn neo_runtime_state() -> i32 {
     match runtime().lock() {
         Ok(runtime) => match runtime.state() {
