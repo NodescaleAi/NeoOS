@@ -11,4 +11,4 @@ pub use runtime::{NeoRuntime, RuntimeError, RuntimeState};
 pub use syscall::{Errno as SyscallErrno, NeoSyscall, SyscallContext,
     SyscallDispatcher, SyscallReply, SyscallRequest, NEO_SYSCALL_ABI_VERSION};
 
-pub use message::{MessageError, MessageKind, RuntimeMessage, RuntimeMessageQueue, MAX_MESSAGE_PAYLOAD_BYTES};
+pub use message::{MessageError, MessageKind, RuntimeMessage, RuntimeMessageQueue, MAX_MESSAGE_PAYLOAD_BYTES, MAX_QUEUE_CAPACITY};
