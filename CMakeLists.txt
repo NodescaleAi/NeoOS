@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.16)
+project(NeoOSNative VERSION 0.1.0 LANGUAGES C CXX)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(neo_native STATIC
+    engine/c/src/neo_platform.c
+    engine/cpp/src/neo_engine.cpp
+)
+target_include_directories(neo_native PUBLIC
+    engine/c/include
+    engine/cpp/include
+)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(neo_native_tests tests/native_tests.cpp)
+    target_link_libraries(neo_native_tests PRIVATE neo_native)
+    add_test(NAME neo_native_tests COMMAND neo_native_tests)
+endif()
