@@ -17,8 +17,13 @@ target_include_directories(neo_native PUBLIC
     engine/cpp/include
 )
 
+if(ANDROID)
+    add_library(neo_jni SHARED android/app/src/main/cpp/neo_jni.c)
+    target_link_libraries(neo_jni PRIVATE neo_native)
+endif()
+
 include(CTest)
-if(BUILD_TESTING)
+if(BUILD_TESTING AND NOT ANDROID)
     add_executable(neo_native_tests tests/native_tests.cpp)
     target_link_libraries(neo_native_tests PRIVATE neo_native)
     add_test(NAME neo_native_tests COMMAND neo_native_tests)
