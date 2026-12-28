@@ -9,5 +9,7 @@ license = "AGPL-3.0-only"
 repository = "https://github.com/NodescaleAi/NeoOS"
 
 [workspace.lints.rust]
-unsafe_code = "forbid"
+# Deny unsafe Rust throughout; the FFI module narrowly allows only the
+# linker-name attributes needed for its pointer-free C ABI exports.
+unsafe_code = "deny"
 unused_must_use = "deny"
