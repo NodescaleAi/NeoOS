@@ -1,0 +1,15 @@
+.gradle/
+.gradle-cache/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.class
+target/
+__pycache__/
+*.py[cod]
