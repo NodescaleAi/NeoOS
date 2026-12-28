@@ -44,11 +44,17 @@ public final class MainActivity extends Activity {
         DeviceProfile profile = DeviceProfile.detect(this);
         StringBuilder info = new StringBuilder(profile.summary()).append("\n\n");
 
-        if (NativeBridge.isAvailable()) {
-            info.append("Native bridge: connected\n");
+        if (NativeBridge.isProtocolCompatible()) {
+            info.append("Native bridge: connected (protocol ")
+                    .append(NativeBridge.bridgeProtocolVersion()).append(")\n");
+            info.append("Runtime capabilities: 0x")
+                    .append(Long.toHexString(NativeBridge.runtimeCapabilities())).append('\n');
             info.append("Platform: ").append(NativeBridge.platformName()).append('\n');
             info.append("Engine: ").append(NativeBridge.engineName()).append('\n');
             info.append("Native API: ").append(NativeBridge.apiVersion());
+        } else if (NativeBridge.isAvailable()) {
+            info.append("Native bridge: incompatible protocol\n");
+            info.append("Expected protocol: ").append(NativeBridge.PROTOCOL_VERSION);
         } else {
             info.append("Native bridge: unavailable\n");
             info.append("Check the native build and device ABI.");
