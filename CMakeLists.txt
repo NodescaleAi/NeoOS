@@ -18,6 +18,8 @@ target_include_directories(neo_native PUBLIC
 )
 
 if(ANDROID)
+    # JNI bridge includes C++ engine headers; compile it with the C++ frontend.
+    set_source_files_properties(android/app/src/main/cpp/neo_jni.c PROPERTIES LANGUAGE CXX)
     add_library(neo_jni SHARED android/app/src/main/cpp/neo_jni.c)
     target_link_libraries(neo_jni PRIVATE neo_native)
 endif()
