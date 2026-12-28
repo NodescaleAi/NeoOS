@@ -1,7 +1,6 @@
 package com.nodescaleai.neoos;
 
 import android.app.Activity;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.LinearLayout;
@@ -42,10 +41,8 @@ public final class MainActivity extends Activity {
     }
 
     private void renderStatus() {
-        StringBuilder info = new StringBuilder();
-        info.append("Host: Android\n");
-        info.append("Android API: ").append(Build.VERSION.SDK_INT).append('\n');
-        info.append("Device ABI: ").append(Build.SUPPORTED_ABIS[0]).append("\n\n");
+        DeviceProfile profile = DeviceProfile.detect(this);
+        StringBuilder info = new StringBuilder(profile.summary()).append("\n\n");
 
         if (NativeBridge.isAvailable()) {
             info.append("Native bridge: connected\n");
@@ -56,7 +53,6 @@ public final class MainActivity extends Activity {
             info.append("Native bridge: unavailable\n");
             info.append("Check the native build and device ABI.");
         }
-
         status.setText(info.toString());
     }
 }
