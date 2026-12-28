@@ -21,3 +21,18 @@ Java_com_nodescaleai_neoos_NativeBridge_apiVersion(JNIEnv *env, jclass clazz) {
     (void)clazz;
     return (jint)neo_platform_api_version();
 }
+
+JNIEXPORT jint JNICALL
+Java_com_nodescaleai_neoos_NativeBridge_bridgeProtocolVersion(JNIEnv *env, jclass clazz) {
+    (void)env;
+    (void)clazz;
+    return 1;
+}
+
+JNIEXPORT jlong JNICALL
+Java_com_nodescaleai_neoos_NativeBridge_runtimeCapabilities(JNIEnv *env, jclass clazz) {
+    (void)env;
+    (void)clazz;
+    /* Bit 0: native platform layer; bit 1: native engine metadata. */
+    return (jlong)0x3;
+}
