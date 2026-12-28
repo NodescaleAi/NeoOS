@@ -25,7 +25,15 @@ public final class NativeBridge {
 
     /** True only when the loaded native library speaks this Java bridge protocol. */
     public static boolean isProtocolCompatible() {
-        return AVAILABLE && bridgeProtocolVersion() == PROTOCOL_VERSION;
+        if (!AVAILABLE) {
+            return false;
+        }
+        try {
+            return bridgeProtocolVersion() == PROTOCOL_VERSION;
+        } catch (UnsatisfiedLinkError error) {
+            // Older native libraries may not export the version probe yet.
+            return false;
+        }
     }
 
     public static native int bridgeProtocolVersion();
