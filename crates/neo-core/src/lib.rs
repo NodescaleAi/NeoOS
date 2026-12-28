@@ -2,6 +2,7 @@
 //! NeoOS is an Android-hosted compatibility runtime, not Apple's XNU kernel.
 
 pub mod config;
+pub mod ffi;
 pub mod message;
 pub mod runtime;
 pub mod syscall;
